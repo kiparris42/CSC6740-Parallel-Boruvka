@@ -4,6 +4,8 @@
 
 ## Research Log
 
+https://users.ece.utexas.edu/~garg/publicCompanion/chapter8.html
+
 ## Design Decisions
 
 ## Development Milestones
