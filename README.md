@@ -42,3 +42,6 @@ https://davidbader.net/publication/2006-bc/2006-bc.pdf
 
 ## AI Assistance Disclosure
 
+AI was used for Latex makefile.
+
+Rest written by me.
