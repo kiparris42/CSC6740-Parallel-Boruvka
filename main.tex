@@ -29,7 +29,20 @@ E_w=\{(A,B,1),(A,C,4),(B,C,3),
 (B,D,5),(C,D,2)\}.
 \]
 
+During the first iteration A selects 1, B selects 1, C selects 2 and D selects 2. Therefore the first iteration adds only two distinct edges to the MST.
 
+Next comes graph contraction. After selecting these edges Boruvka contracts the connected components into supervertices. Edge 1 and 2 have become an internal edge at the supervertex level and and edge 3, 4, and 5 have become connections between the two different supervertices. Since edge 3 connecting BC has the lightest weight it is selected. 
 
+The minimum spanning tree is therefore
+
+\[
+T=\{(A,B,1),(C,D,2),(B,C,3)\}.
+\]
+
+And the total weight is 
+
+\[
+W(T)=1+2+3=6.
+\]
 
 \end{document}
