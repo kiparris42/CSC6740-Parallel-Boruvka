@@ -13,6 +13,15 @@ Bor-FAL initialization begins with each vertex as its own connected component. N
 
 Bor-AL sorts and reorganizes the adjancency lists during graph compaction which removes interal and duplicate edges. Bor-FAL links existing adjacency arrays together which reduces sorting and memory copying costs. The key trade-off is that Bor-FAL retains internal and duplicate edges, requiring additional filtering during find-min; and the overall performance is that Bor-FAL is advantageous when the compaction time saved outweighs the additional filtering cost.
 
+Consider the weighted, undirected graph $G=(V,E,w)$, where
+\[
+V=\{A,B,C,D\}
+\]
+and the weighted edges are
+\[
+E_w=\{(A,B,1),(A,C,4),(B,C,3),
+(B,D,5),(C,D,2)\}.
+\]
 
 
 \maketitle
