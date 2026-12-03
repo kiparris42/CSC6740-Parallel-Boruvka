@@ -45,4 +45,35 @@ And the total weight is
 W(T)=1+2+3=6.
 \]
 
+We begin with n vertices, m edges, and p processors. We can immediately begin with O(log n) iterations since each Boruvka iteration reduces the number of components by half.
+
+
+\[
+n \rightarrow \frac{n}{2} \rightarrow
+\frac{n}{4} \rightarrow \cdots
+\]
+
+
+Each processor examines approximately m/p edges per iteration assuming the work is perfectly balanced.
+
+Combining these two expressions we get.
+
+
+\[
+T_{\mathrm{find-min}}
+= O\left(\frac{m\log n}{p}\right).
+\]
+
+
+Connecting components and compacting the graph contribute additional computational costs. In the paper's analysis these are bounded by the terms of order O(n log n/p)
+
+Finally we combine these costs together to give 
+
+
+\[
+TC(n,m,p)
+= O\left(\frac{(m+n)\log n}{p}\right).
+\]
+
+
 \end{document}
