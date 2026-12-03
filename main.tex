@@ -7,6 +7,10 @@
 
 \begin{document}
 
+Bor-FAL: flexibible adjacency list representation
+
+Bor-FAL initialization begins with each vertex as its own connected component. Next we parallelize the find-min portion by divid the graph's edges among the processors which search for the cheapest outgoing edges. Then we identify the connected components formed by the selected edges. The graphs are then contracted by merging connected vertices into supervertices. Flexible adjacency lists preserve the original adjacency arrays and link them together instead of reconstructing the entire graph. This process is then repeated to continue finding the minimum outgoing edges and contracting components until the minimum spanning forest is complete. 
+
 \maketitle
 
 \section{Introduction}
