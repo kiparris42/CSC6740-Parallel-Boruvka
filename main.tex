@@ -14,7 +14,7 @@ Kaelyn Isaac Parris \quad December 2026
 
 Bor-FAL initialization begins with each vertex as its own connected component. Next, we parallelize the find-min portion by dividing the graph's edges among the processors, which search for the cheapest outgoing edges. Then, we identify the connected components formed by the selected edges. The graph is then contracted by merging connected vertices into supervertices. Each supervertex maintains multiple adjacency lists because Bor-FAL links the existing adjacency arrays together rather than immediately combining them into one. Preserving and linking the existing arrays reduces copying and reorganization costs. As a trade-off, find-min must subsequently filter out internal edges. This process is repeated to continue finding the minimum outgoing edges and contracting components until the minimum spanning forest is complete.
 
-Bor-AL sorts and reorganizes the adjancency lists during graph compaction which removes interal and duplicate edges. Bor-FAL links existing adjacency arrays together which reduces sorting and memory copying costs. The key trade-off is that Bor-FAL retains internal and duplicate edges, requiring additional filtering during find-min; and the overall performance is that Bor-FAL is advantageous when the compaction time saved outweighs the additional filtering cost.
+Bor-AL sorts and reorganizes the adjancency lists during graph compaction which removes interal and duplicate edges. Bor-FAL links existing adjacency arrays together which reduces sorting and memory copying costs. Bor-FAL avoids some of the work involved in graph compaction, but this comes with a disadvantage. Since internal and duplicate edges remain in the adjacency lists, find-min has to filter them out later. Whether Bor-FAL is faster overall depends on how much time it saves during compaction compared to the extra work required during find-min.
 
 Consider the weighted, undirected graph $G=(V,E,w)$, where
 \[
@@ -78,4 +78,8 @@ TC(n,m,p)
 \nocite{*}
 \bibliographystyle{plain}
 \bibliography{references}
+\end{document}
+
+
+
 \end{document}
