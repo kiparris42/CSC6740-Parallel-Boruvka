@@ -1,19 +1,16 @@
 \documentclass[11pt]{article}
 \usepackage{graphicx} % Required for inserting images
 
-\title{CSC6740-Parallel-Boruvka}
-\author{Kaelyn Isaac Parris}
-\date{December 2026}
 
 \begin{document}
 
-\maketitle
+\begin{center}
+\textbf{CSC 6740 Project 4: Parallel Boruvka's Algorithm}\\
+Kaelyn Isaac Parris \quad December 2026
+\end{center}
 
-\section{Introduction}
+\noindent\textbf{Bor-FAL: Flexible Adjacency List Representation}
 
-
-
-Bor-FAL: flexibible adjacency list representation
 
 Bor-FAL initialization begins with each vertex as its own connected component. Next, we parallelize the find-min portion by dividing the graph's edges among the processors, which search for the cheapest outgoing edges. Then, we identify the connected components formed by the selected edges. The graph is then contracted by merging connected vertices into supervertices. Each supervertex maintains multiple adjacency lists because Bor-FAL links the existing adjacency arrays together rather than immediately combining them into one. Preserving and linking the existing arrays reduces copying and reorganization costs. As a trade-off, find-min must subsequently filter out internal edges. This process is repeated to continue finding the minimum outgoing edges and contracting components until the minimum spanning forest is complete.
 
